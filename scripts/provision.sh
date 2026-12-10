@@ -63,5 +63,3 @@ done
 
 echo "Сервер не запустился" >&2
 exit 1
-echo "provision.sh не реализован - это задание дня 2 (см. TASK.md)" >&2
-exit 1

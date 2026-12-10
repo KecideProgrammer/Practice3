@@ -61,5 +61,4 @@ export async function addPhoto(id, file) {
   const photoUrl = `/uploads/${file.filename}`
   await repo.updatePhoto(id, photoUrl)
   return { photoUrl }
-  throw new AppError(501, 'NOT_IMPLEMENTED', 'Загрузка фото не реализована (день 2)');
 }
