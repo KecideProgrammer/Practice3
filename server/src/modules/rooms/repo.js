@@ -1,0 +1,60 @@
+import { query } from '../../shared/db.js';
+
+const FIELDS = `id, name, capacity, floor, description,
+  photo_path AS "photoUrl", is_active AS "isActive", created_at AS "createdAt"`;
+
+// ═══════════════════════════════════════════════════════════════════
+// TODO(день 5): ПОИСК И ФИЛЬТРЫ
+// Сделай findAll({ q, capacity, floor }) - все параметры опциональны:
+//   q        -> name ILIKE '%'||$n||'%' OR description ILIKE ... (регистронезависимо)
+//   capacity -> capacity >= $n
+//   floor    -> floor = $n
+// Условия собирай в массив conditions, значения - в массив params,
+// нумерацию $n строй по индексу: `capacity >= $${params.length}`.
+// is_active = true - ВСЕГДА. Только параметризованные запросы:
+// конкатенация значений в SQL = инъекция (проверит тест stage4).
+// ═══════════════════════════════════════════════════════════════════
+export async function findAll(/* filters */) {
+  const { rows } = await query(`SELECT ${FIELDS} FROM rooms WHERE is_active = true ORDER BY id`);
+  return rows;
+}
+
+export async function findById(id) {
+  const { rows } = await query(`SELECT ${FIELDS} FROM rooms WHERE id = $1`, [id]);
+  return rows[0] || null;
+}
+
+export async function create({ name, capacity, floor, description }) {
+  const { rows } = await query(
+    `INSERT INTO rooms (name, capacity, floor, description) VALUES ($1, $2, $3, $4) RETURNING ${FIELDS}`,
+    [name, capacity, floor, description]
+  );
+  return rows[0];
+}
+
+// keys приходят ТОЛЬКО из белого списка service (name/capacity/floor/description)
+export async function update(id, fields) {
+  const keys = Object.keys(fields);
+  const sets = keys.map((k, i) => `${k} = $${i + 2}`);
+  const { rows } = await query(
+    `UPDATE rooms SET ${sets.join(', ')} WHERE id = $1 RETURNING ${FIELDS}`,
+    [id, ...keys.map((k) => fields[k])]
+  );
+  return rows[0];
+}
+
+export async function setActive(id, isActive) {
+  const { rows } = await query(
+    `UPDATE rooms SET is_active = $2 WHERE id = $1 RETURNING ${FIELDS}`,
+    [id, isActive]
+  );
+  return rows[0];
+}
+
+export async function updatePhoto(id, photoUrl) {
+  const { rows } = await query(
+    `UPDATE rooms SET photo_path = $2 WHERE id = $1 RETURNING ${FIELDS}`,
+    [id, photoUrl]
+  );
+  return rows[0];
+}
