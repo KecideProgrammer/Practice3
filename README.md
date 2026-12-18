@@ -1,41 +1,78 @@
-# ITBook - бронирование аудиторий ИТ ХАБ
+# ITBook — бронирование аудиторий
 
-## Запуск (день 1)
+Веб-приложение на **React + Zustand + Node.js (Express) + PostgreSQL + Docker**. Пользователь входит, выбирает свободный час аудитории и бронирует его, а администратор управляет аудиториями и всеми бронями.
+
+В каталоге 15 аудиторий **401–415**: 8 ПК-аудиторий, чил-зона и 6 аудиторий с партами.
+
+## Быстрый старт
+
 ```bash
-git clone <репозиторий> && cd itbook
 cp .env.example .env
 docker compose up -d --build
-curl http://localhost:3000/api/health        # {"status":"ok"}
-docker compose exec server npm run test:stage1   # смоук-тесты зелёные, "фото" - красные (это твоё задание)
+cd client
+npm install
+npm run dev
 ```
-Учётки: admin@ithub.local / admin123, user@ithub.local / user123.
 
-## Правило работы
-Все твои задания помечены `TODO(день N)` в коде. Найди их: `grep -rn "TODO" server/src`
-Этап сдан, когда его тесты зелёные. Красные тесты - не баг шаблона, а твой план работы.
+- Сайт: http://localhost:5173
+- API: http://localhost:3000/api
+- Проверка сервера: http://localhost:3000/api/health
 
-| День | Работа | Ворота |
+Демо-учётки:
+
+- администратор: `admin@ithub.local` / `admin123`
+- пользователь: `user@ithub.local` / `user123`
+
+## Разработка
+
+```bash
+docker compose exec server npm run migrate
+docker compose exec server npm run seed
+docker compose exec server npm run test:stage1
+bash scripts/check.sh
+```
+
+Клиент:
+
+```bash
+cd client
+npm run build
+npm run lint
+```
+
+## Структура
+
+```
+server/src/modules/auth/       регистрация, вход, JWT, роли
+server/src/modules/rooms/      аудитории, фото, поиск и фильтры
+server/src/modules/bookings/   бронирование и отмена
+server/src/shared/             конфиг, БД, ошибки, middleware
+server/migrations/             SQL-миграции
+server/seed/                   демо-данные и фото аудиторий
+server/tests/                  тесты этапов stage1–stage4
+client/src/pages/              страницы интерфейса
+client/src/components/         шапка, меню, защита маршрутов
+client/src/store/              авторизация (Zustand)
+scripts/                       provision.sh, check.sh
+docs/                          ТЗ, архитектура, тестирование, эксплуатация
+```
+
+## API
+
+| Метод | Адрес | Описание |
 |---|---|---|
-| 1 (08.12) | Инструктаж, запуск, изучи auth и rooms как эталоны | stage1 смоук + |
-| 2 (09.12) | ТЗ и состав ПО (глава 1), provision.sh, загрузка фото (rooms) | stage1 полностью + |
-| 3 (10.12) | Архитектура и схема БД (глава 2), закрой requireRole | stage2 + |
-| 4 (11.12) | Реализуй bookings/service.js по подсказкам (глава 3) | stage3 + |
-| 5 (12.12) | Поиск q, фильтры кабинетов, оценка и модернизация (глава 4) | stage4 + |
-| 6 (14.12) | Документация на эксплуатацию, отчёт, защита | scripts/check.sh + |
-
-## Контракт bookings API
-- GET /api/rooms/:id/slots?date=YYYY-MM-DD -> [{slot,label,status,isMine}] ×12
-- POST /api/bookings {roomId,date,slot,purpose} -> 201 | 400 | 409
-- GET /api/bookings/my?status= -> мои брони
-- POST /api/bookings/:id/cancel -> владелец или админ, иначе 403
-- GET /api/bookings?date=&roomId= -> админ
-
-## Правила предметной области
-Слоты 8-19 (часовые). Окно: сегодня … +14 дней. Прошлые слоты нельзя.
-Одна активная бронь на (комната, дата, слот) - гарантирует уникальный индекс в БД.
-Отмена = статус cancelled, не DELETE. Комнаты удаляются мягко (is_active).
-
-## Защита: покажи
-1. scripts/check.sh - все этапы зелёные
-2. Живое демо: бронь -> двойная бронь (409) -> чужая отмена (403) -> админ
-3. Ответь: почему проверки занятости в коде недостаточно без индекса в БД?
+| POST | `/api/auth/register` | регистрация |
+| POST | `/api/auth/login` | вход, выдаёт JWT |
+| GET | `/api/auth/me` | мой профиль |
+| GET | `/api/rooms` | список аудиторий (`q`, `capacity`, `floor`) |
+| GET | `/api/rooms/:id` | одна аудитория |
+| POST | `/api/rooms` | создать аудиторию (только admin) |
+| PATCH | `/api/rooms/:id` | изменить аудиторию (только admin) |
+| DELETE | `/api/rooms/:id` | скрыть аудиторию (только admin) |
+| POST | `/api/rooms/:id/photo` | загрузить фото (только admin) |
+| GET | `/api/rooms/:id/slots?date=YYYY-MM-DD` | сетка слотов на дату |
+| POST | `/api/bookings` | создать бронь |
+| GET | `/api/bookings/my?status=` | мои брони |
+| POST | `/api/bookings/:id/cancel` | отменить бронь |
+| GET | `/api/bookings?date=&roomId=` | все брони (только admin) |
+| GET | `/api/health` | проверка сервера |
