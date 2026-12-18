@@ -6,8 +6,6 @@ import { pool, query } from './db.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dir = path.join(__dirname, '../../migrations');
 
-// Применяет migrations/*.sql по порядку, каждый - в транзакции.
-// Применённые запоминаются в _migrations: повторный запуск безопасен.
 await query(`CREATE TABLE IF NOT EXISTS _migrations (
   name TEXT PRIMARY KEY,
   applied_at TIMESTAMPTZ NOT NULL DEFAULT now()

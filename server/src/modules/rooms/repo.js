@@ -3,17 +3,6 @@ import { query } from '../../shared/db.js';
 const FIELDS = `id, name, capacity, floor, description,
   photo_path AS "photoUrl", is_active AS "isActive", created_at AS "createdAt"`;
 
-// ═══════════════════════════════════════════════════════════════════
-// TODO(день 5): ПОИСК И ФИЛЬТРЫ
-// Сделай findAll({ q, capacity, floor }) - все параметры опциональны:
-//   q        -> name ILIKE '%'||$n||'%' OR description ILIKE ... (регистронезависимо)
-//   capacity -> capacity >= $n
-//   floor    -> floor = $n
-// Условия собирай в массив conditions, значения - в массив params,
-// нумерацию $n строй по индексу: `capacity >= $${params.length}`.
-// is_active = true - ВСЕГДА. Только параметризованные запросы:
-// конкатенация значений в SQL = инъекция (проверит тест stage4).
-// ═══════════════════════════════════════════════════════════════════
 export async function findAll({ q, capacity, floor } = {}) {
   const conditions = ['is_active = true']
   const params = []
@@ -49,7 +38,6 @@ export async function create({ name, capacity, floor, description }) {
   return rows[0];
 }
 
-// keys приходят ТОЛЬКО из белого списка service (name/capacity/floor/description)
 export async function update(id, fields) {
   const keys = Object.keys(fields);
   const sets = keys.map((k, i) => `${k} = $${i + 2}`);

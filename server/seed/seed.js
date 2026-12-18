@@ -8,7 +8,6 @@ const datePlus = (days) => {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 };
 
-// Идемпотентный seed: повторный запуск ничего не дублирует.
 const users = [
   { email: 'admin@ithub.local', password: 'admin123', name: 'Администратор', role: 'admin' },
   { email: 'user@ithub.local', password: 'user123', name: 'Демо Пользователь', role: 'user' },
@@ -40,7 +39,6 @@ for (const [name, capacity, floor, description] of rooms) {
   );
 }
 
-// Демо-брони только на пустую таблицу - сетка не пустая с первого запуска
 const { rows: [{ count }] } = await query('SELECT count(*)::int AS count FROM bookings');
 if (count === 0) {
   const { rows: [demoUser] } = await query(`SELECT id FROM users WHERE email = 'user@ithub.local'`);

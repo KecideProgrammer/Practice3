@@ -1,8 +1,5 @@
 import { AppError } from './errors.js';
 
-// Мини-хелперы валидации - эталон использования смотри в modules/rooms/service.js.
-// В bookings ты пользуешься ими же (день 4).
-
 export const fail = (message) => {
   throw new AppError(400, 'VALIDATION', message);
 };

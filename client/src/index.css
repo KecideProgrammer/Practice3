@@ -1,9 +1,3 @@
-/* ITBook: скелет НАМЕРЕННО без стилей.
-   Вся дизайн-концепция, CSS и состояния оформления - работа недели 2
-   (ПМ.08, ПК 8.1/8.3, дни 3-4). Семантические className в разметке -
-   крючки для твоих стилей. */
-
-/* ─── Базовая тема ─────────────────────────────────────────────── */
 :root {
   --bg: #f4f6fb;
   --card: #ffffff;
@@ -86,7 +80,6 @@ button:disabled {
   outline-offset: 2px;
 }
 
-/* ─── Каркас: шапка, меню, контент ─────────────────────────────── */
 .layout {
   min-height: 100vh;
   display: flex;
@@ -171,7 +164,6 @@ button:disabled {
   }
 }
 
-/* ─── Страница входа ──────────────────────────────────────────── */
 .login {
   min-height: 100vh;
   display: flex;
@@ -224,7 +216,6 @@ button:disabled {
   text-align: center;
 }
 
-/* ─── Фильтры и карточки комнат ───────────────────────────────── */
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -296,7 +287,6 @@ button:disabled {
   color: var(--muted);
 }
 
-/* ─── Таблицы: слоты, мои брони, админка ──────────────────────── */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -356,7 +346,6 @@ tbody tr:hover {
   box-shadow: inset 3px 0 0 var(--success);
 }
 
-/* ─── Форма админки и сообщения ───────────────────────────────── */
 .room-form {
   display: flex;
   flex-wrap: wrap;
@@ -390,7 +379,6 @@ tbody tr:hover {
   color: #166534;
 }
 
-/* ─── Узкие экраны ────────────────────────────────────────────── */
 @media (max-width: 760px) {
   .layout__body {
     grid-template-columns: 1fr;

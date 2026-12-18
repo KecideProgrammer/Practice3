@@ -22,7 +22,7 @@ export async function register(body) {
   if (await repo.findByEmail(email)) {
     throw new AppError(409, 'EMAIL_TAKEN', 'Пользователь с таким email уже существует');
   }
-  // bcrypt: необратимый хеш с солью, 10 раундов. Пароль в БД открытым не хранится.
+
   const passwordHash = await bcrypt.hash(password, 10);
   const user = await repo.create({ email, passwordHash, name });
   return { token: signToken(user), user };
@@ -32,7 +32,7 @@ export async function login(body) {
   const email = String(body.email || '').trim().toLowerCase();
   const password = String(body.password || '');
   const row = await repo.findByEmail(email);
-  // Не уточняем, что именно неверно - это правило безопасности
+
   if (!row || !(await bcrypt.compare(password, row.password_hash))) {
     throw new AppError(401, 'UNAUTHORIZED', 'Неверный email или пароль');
   }

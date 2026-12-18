@@ -1,8 +1,6 @@
 import { create } from 'zustand';
 import { api } from '../api/client.js';
 
-// Сессия живёт в Zustand + дублируется в localStorage (переживает F5).
-// Пишет сюда ТОЛЬКО этот модуль; страницы читают через useAuth.
 const TOKEN_KEY = 'itbook_token';
 const USER_KEY = 'itbook_user';
 

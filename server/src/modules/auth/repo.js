@@ -2,7 +2,6 @@ import { query } from '../../shared/db.js';
 
 const PUBLIC_FIELDS = 'id, email, name, role, created_at AS "createdAt"';
 
-// Полный ряд (с хешем) - только для внутренних нужд service
 export async function findByEmail(email) {
   const { rows } = await query('SELECT * FROM users WHERE email = $1', [email]);
   return rows[0] || null;

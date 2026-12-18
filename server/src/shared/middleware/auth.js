@@ -2,8 +2,6 @@ import jwt from 'jsonwebtoken';
 import { config } from '../config.js';
 import { AppError } from '../errors.js';
 
-// ГОТОВО. Middleware - функция (req, res, next) в цепочке обработки запроса.
-// requireAuth: проверяет JWT из заголовка и кладёт пользователя в req.user.
 export function requireAuth(req, res, next) {
   const header = req.headers.authorization || '';
   const [scheme, token] = header.split(' ');
@@ -23,5 +21,5 @@ export const requireRole = (role) => (req, res, next) => {
   if (req.user.role !== role) {
     return next(new AppError(403, 'FORBIDDEN', 'Недостаточно прав'))
   }
-  next(); // <- заглушка: дыра, которую ты закрываешь в день 3
+  next();
 };

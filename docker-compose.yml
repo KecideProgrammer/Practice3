@@ -25,7 +25,6 @@ services:
     ports:
       - "3000:3000"
     volumes:
-      # код примонтирован: правишь на хосте - node --watch перезапускает сам
       - ./server/src:/app/src
       - ./server/tests:/app/tests
       - ./server/migrations:/app/migrations

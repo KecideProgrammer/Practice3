@@ -6,7 +6,7 @@ import * as service from './service.js';
 export const roomsRouter = Router();
 
 roomsRouter.get('/', requireAuth, async (req, res) => {
-  res.json(await service.list(req.query)); // день 5: фильтры q/capacity/floor
+  res.json(await service.list(req.query));
 });
 
 roomsRouter.get('/:id', requireAuth, async (req, res) => {
@@ -25,7 +25,6 @@ roomsRouter.delete('/:id', requireAuth, requireRole('admin'), async (req, res) =
   res.json(await service.remove(Number(req.params.id)));
 });
 
-// Роут готов; multer (uploadRoomPhoto) и service.addPhoto - задание дня 2
 roomsRouter.post('/:id/photo', requireAuth, requireRole('admin'), uploadRoomPhoto, async (req, res) => {
   res.json(await service.addPhoto(Number(req.params.id), req.file));
 });

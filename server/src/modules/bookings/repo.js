@@ -1,10 +1,8 @@
 import { query } from '../../shared/db.js';
 
-// SQL готов. Алиасы сразу дают camelCase - сервису не нужно переименовывать.
 const FIELDS = `id, user_id AS "userId", room_id AS "roomId",
   booking_date AS "date", slot, status, purpose, created_at AS "createdAt"`;
 
-// Активные брони комнаты на дату: [{ slot, userId }]
 export async function findActiveByRoomDate(roomId, date) {
   const { rows } = await query(
     `SELECT slot, user_id AS "userId" FROM bookings
@@ -23,8 +21,6 @@ export async function existsActive(roomId, date, slot) {
   return rowCount > 0;
 }
 
-// INSERT без проверок: при занятом слоте БД бросит ошибку 23505
-// (уникальный индекс uq_active_slot). Сервис ОБЯЗАН поймать её -> 409.
 export async function insert({ userId, roomId, date, slot, purpose }) {
   const { rows } = await query(
     `INSERT INTO bookings (user_id, room_id, booking_date, slot, purpose)
@@ -62,7 +58,6 @@ export async function setStatus(id, status) {
   return rows[0];
 }
 
-// Админ-список с именами; фильтры date/roomId опциональны
 export async function findAllWithNames({ date, roomId } = {}) {
   const params = [];
   const conditions = [];

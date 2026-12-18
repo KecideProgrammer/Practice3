@@ -4,7 +4,6 @@ import * as service from './service.js';
 
 export const bookingsRouter = Router();
 
-// Сетка слотов - проекция броней, поэтому живёт здесь, а не в rooms
 bookingsRouter.get('/rooms/:id/slots', requireAuth, async (req, res) => {
   res.json(await service.getSlots(Number(req.params.id), req.query.date, req.user));
 });
