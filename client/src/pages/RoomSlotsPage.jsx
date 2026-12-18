@@ -77,7 +77,7 @@ export function RoomSlotsPage() {
             <tr key={s.slot} className={`slots__row ${s.status === 'busy' ? 'slots__row--busy' : 'slots__row--free'}${s.isMine ? ' slots__row--mine' : ''}`}>
               <td>{s.slot}</td>
               <td>{s.label}</td>
-              <td>{s.status === 'busy' ? (s.isMine ? 'занят (моя)' : 'занят') : 'свободен'}</td>
+              <td>{s.status === 'busy' ? (s.isMine ? 'Занят (моя)' : 'Занят') : 'Свободен'}</td>
               <td>{s.status === 'free' && <button disabled={bookingSlot === s.slot} onClick={() => book(s.slot)}>{bookingSlot === s.slot ? 'Бронируем...' : 'Забронировать'}</button>}</td>
             </tr>
           ))}

@@ -49,7 +49,7 @@ export function AdminBookingsPage() {
               <td>{b.slot}:00</td>
               <td>{b.roomName}</td>
               <td>{b.userName}</td>
-              <td>{b.status}</td>
+              <td>{b.status === 'active' ? 'Активна' : 'Отменена'}</td>
               <td>{b.status === 'active' && <button onClick={() => cancel(b.id)}>Отменить</button>}</td>
             </tr>
           ))}

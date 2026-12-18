@@ -64,9 +64,9 @@ export function RoomsPage() {
         {rooms.map((room) => (
           <li key={room.id} className="rooms__item">
             <Link to={`/rooms/${room.id}`}>{room.name}</Link>
-            {' '}- этаж {room.floor}, мест {room.capacity}
+            <span className="rooms__meta">Этаж {room.floor}, мест {room.capacity}</span>
             {room.photoUrl && (
-              <img className="rooms__photo" src={room.photoUrl} alt={room.name} />
+              <img className="rooms__photo" src={room.photoUrl} alt="" />
             )}
             {room.description && <p className="rooms__description">{room.description}</p>}
           </li>
