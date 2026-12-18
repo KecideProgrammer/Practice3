@@ -21,9 +21,10 @@ for (const u of users) {
   )
 }
 
-const rooms = Array.from({ length: 15 }, (_, i) => {
-  const name = String(401 + i)
-  return [name, 24, 4, 'Учебная аудитория']
+const rooms = Array.from({ length: 60 }, (_, i) => {
+  const floor = Math.floor(i / 15) + 1
+  const name = String(floor * 100 + (i % 15) + 1)
+  return [name, 24, floor, 'Учебная аудитория']
 })
 for (const [name, capacity, floor, description] of rooms) {
   await query(
@@ -51,5 +52,5 @@ if (count === 0) {
   }
 }
 
-console.log('Seed готов: admin@ithub.local/admin123, user@ithub.local/user123, 15 аудиторий 401-415')
+console.log('Seed готов: admin@ithub.local/admin123, user@ithub.local/user123, 60 аудиторий 101-415')
 await pool.end()
