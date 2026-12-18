@@ -16,6 +16,15 @@ export function Layout() {
   return (
     <div className="layout">
       <header className="header">
+        <button
+          className="header__menu-button"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          ☰ Меню
+        </button>
         <span className="header__title">ITBook - бронирование аудиторий ИТ ХАБ</span>
         <span className="header__user">{user?.email} ({user?.role})</span>
         <button
@@ -26,15 +35,6 @@ export function Layout() {
           }}
         >
           Выйти
-        </button>
-        <button
-          className="header__menu-button"
-          type="button"
-          aria-label="Открыть меню"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          Меню
         </button>
         {menuOpen && (
           <nav className="header__menu">

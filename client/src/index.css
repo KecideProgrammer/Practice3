@@ -149,7 +149,7 @@ button:disabled {
 .header__menu {
   position: absolute;
   top: 100%;
-  right: 24px;
+  left: 24px;
   z-index: 30;
   display: flex;
   flex-direction: column;
@@ -202,7 +202,13 @@ button:disabled {
 
 .rooms-hero {
   width: 100%;
-  padding: 80px 32px;
+  min-height: calc(100vh - 68px);
+  min-height: calc(100dvh - 68px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 32px;
   background: var(--black);
   color: var(--white);
   text-align: center;
@@ -580,12 +586,13 @@ tbody tr:hover {
   }
 
   .header__title {
-    width: 100%;
+    flex: 1 1 200px;
+    width: auto;
   }
 
   .header__menu {
-    right: 12px;
     left: 12px;
+    right: 12px;
   }
 
   h1 {
