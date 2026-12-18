@@ -24,6 +24,7 @@ export function RoomsPage() {
   const [capacity, setCapacity] = useState('')
   const [kind, setKind] = useState('all')
   const [loading, setLoading] = useState(true)
+  const [spring, setSpring] = useState(false)
 
   useEffect(() => {
     const params = new URLSearchParams()
@@ -59,7 +60,14 @@ export function RoomsPage() {
         <p className="rooms-hero__subtitle">ИТ ХАБ</p>
         <h1>Бронирование аудиторий</h1>
         <p className="rooms-hero__text">Компьютерные классы, чил-зона и аудитории с партами</p>
-        <a className="rooms-hero__button" href="#rooms">Забронировать</a>
+        <a
+          className={`rooms-hero__button${spring ? ' is-spring' : ''}`}
+          href="#rooms"
+          onClick={() => setSpring(true)}
+          onAnimationEnd={() => setSpring(false)}
+        >
+          Забронировать
+        </a>
       </section>
       <section id="rooms" className="rooms-section">
         <h2>Выбор аудиторий</h2>

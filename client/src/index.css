@@ -250,7 +250,7 @@ button:disabled {
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease;
 }
 
 .rooms-hero__button:hover {
@@ -258,6 +258,33 @@ button:disabled {
   background: var(--purple-dark);
   color: var(--white);
   text-decoration: none;
+  transform: translateY(-3px) scale(1.04);
+}
+
+.rooms-hero__button:active {
+  transform: scale(0.96);
+}
+
+.rooms-hero__button.is-spring {
+  animation: spring-press 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes spring-press {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(0.93);
+  }
+  65% {
+    transform: scale(1.08);
+  }
+  82% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .rooms-section {
