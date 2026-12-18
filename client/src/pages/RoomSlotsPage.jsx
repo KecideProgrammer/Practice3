@@ -1,21 +1,21 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { api } from '../api/client.js';
-import { useAuth } from '../store/auth.js';
+import { useCallback, useEffect, useState } from 'react'
+import { useParams } from 'react-router-dom'
+import { api } from '../api/client.js'
+import { useAuth } from '../store/auth.js'
 
 const todayStr = () => {
-  const d = new Date();
-  const p = (n) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-};
+  const d = new Date()
+  const p = (n) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
+}
 
 export function RoomSlotsPage() {
-  const { id } = useParams();
-  const token = useAuth((s) => s.token);
-  const [date, setDate] = useState(todayStr());
-  const [slots, setSlots] = useState([]);
-  const [message, setMessage] = useState('');
-  const [error, setError] = useState('');
+  const { id } = useParams()
+  const token = useAuth((s) => s.token)
+  const [date, setDate] = useState(todayStr())
+  const [slots, setSlots] = useState([])
+  const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
   const [bookingSlot, setBookingSlot] = useState(null)
 
@@ -26,24 +26,24 @@ export function RoomSlotsPage() {
       .then(setSlots)
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false))
-  }, [id, date, token]);
+  }, [id, date, token])
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { load() }, [load])
 
   async function book(slot) {
-    setMessage('');
-    setError('');
+    setMessage('')
+    setError('')
     setBookingSlot(slot)
     try {
       await api('/api/bookings', {
         method: 'POST',
         token,
         body: { roomId: Number(id), date, slot },
-      });
-      setMessage(`Слот ${slot} забронирован`);
-      load();
+      })
+      setMessage(`Слот ${slot} забронирован`)
+      load()
     } catch (e) {
-      setError(e.message);
+      setError(e.message)
     } finally {
       setBookingSlot(null)
     }
@@ -84,5 +84,5 @@ export function RoomSlotsPage() {
         </tbody>
       </table>
     </section>
-  );
+  )
 }

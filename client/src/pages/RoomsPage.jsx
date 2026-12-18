@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { api } from '../api/client.js';
-import { useAuth } from '../store/auth.js';
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { api } from '../api/client.js'
+import { useAuth } from '../store/auth.js'
 
 export function RoomsPage() {
-  const token = useAuth((s) => s.token);
-  const [rooms, setRooms] = useState([]);
-  const [error, setError] = useState('');
+  const token = useAuth((s) => s.token)
+  const [rooms, setRooms] = useState([])
+  const [error, setError] = useState('')
   const [q, setQ] = useState('')
   const [capacity, setCapacity] = useState('')
   const [floor, setFloor] = useState('')
@@ -73,5 +73,5 @@ export function RoomsPage() {
         ))}
       </ul>
     </section>
-  );
+  )
 }

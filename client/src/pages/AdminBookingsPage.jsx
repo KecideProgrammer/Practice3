@@ -1,33 +1,33 @@
-import { useCallback, useEffect, useState } from 'react';
-import { api } from '../api/client.js';
-import { useAuth } from '../store/auth.js';
+import { useCallback, useEffect, useState } from 'react'
+import { api } from '../api/client.js'
+import { useAuth } from '../store/auth.js'
 
 export function AdminBookingsPage() {
-  const token = useAuth((s) => s.token);
-  const [date, setDate] = useState('');
-  const [roomId, setRoomId] = useState('');
-  const [bookings, setBookings] = useState([]);
-  const [error, setError] = useState('');
+  const token = useAuth((s) => s.token)
+  const [date, setDate] = useState('')
+  const [roomId, setRoomId] = useState('')
+  const [bookings, setBookings] = useState([])
+  const [error, setError] = useState('')
 
   const load = useCallback(() => {
-    const params = new URLSearchParams();
-    if (date) params.set('date', date);
-    if (roomId) params.set('roomId', roomId);
-    const qs = params.toString();
+    const params = new URLSearchParams()
+    if (date) params.set('date', date)
+    if (roomId) params.set('roomId', roomId)
+    const qs = params.toString()
     api(`/api/bookings${qs ? `?${qs}` : ''}`, { token })
       .then(setBookings)
-      .catch((e) => setError(e.message));
-  }, [token, date, roomId]);
+      .catch((e) => setError(e.message))
+  }, [token, date, roomId])
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { load() }, [load])
 
   async function cancel(id) {
-    setError('');
+    setError('')
     try {
-      await api(`/api/bookings/${id}/cancel`, { method: 'POST', token });
-      load();
+      await api(`/api/bookings/${id}/cancel`, { method: 'POST', token })
+      load()
     } catch (e) {
-      setError(e.message);
+      setError(e.message)
     }
   }
 
@@ -56,5 +56,5 @@ export function AdminBookingsPage() {
         </tbody>
       </table>
     </section>
-  );
+  )
 }

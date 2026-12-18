@@ -1,30 +1,30 @@
-import { Router } from 'express';
-import { requireAuth, requireRole } from '../../shared/middleware/auth.js';
-import { uploadRoomPhoto } from '../../shared/middleware/upload.js';
-import * as service from './service.js';
+import { Router } from 'express'
+import { requireAuth, requireRole } from '../../shared/middleware/auth.js'
+import { uploadRoomPhoto } from '../../shared/middleware/upload.js'
+import * as service from './service.js'
 
-export const roomsRouter = Router();
+export const roomsRouter = Router()
 
 roomsRouter.get('/', requireAuth, async (req, res) => {
-  res.json(await service.list(req.query));
-});
+  res.json(await service.list(req.query))
+})
 
 roomsRouter.get('/:id', requireAuth, async (req, res) => {
-  res.json(await service.getById(Number(req.params.id)));
-});
+  res.json(await service.getById(Number(req.params.id)))
+})
 
 roomsRouter.post('/', requireAuth, requireRole('admin'), async (req, res) => {
-  res.status(201).json(await service.create(req.body));
-});
+  res.status(201).json(await service.create(req.body))
+})
 
 roomsRouter.patch('/:id', requireAuth, requireRole('admin'), async (req, res) => {
-  res.json(await service.update(Number(req.params.id), req.body));
-});
+  res.json(await service.update(Number(req.params.id), req.body))
+})
 
 roomsRouter.delete('/:id', requireAuth, requireRole('admin'), async (req, res) => {
-  res.json(await service.remove(Number(req.params.id)));
-});
+  res.json(await service.remove(Number(req.params.id)))
+})
 
 roomsRouter.post('/:id/photo', requireAuth, requireRole('admin'), uploadRoomPhoto, async (req, res) => {
-  res.json(await service.addPhoto(Number(req.params.id), req.file));
-});
+  res.json(await service.addPhoto(Number(req.params.id), req.file))
+})

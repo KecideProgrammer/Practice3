@@ -1,25 +1,25 @@
-import { useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
-import { useAuth } from '../store/auth.js';
+import { useState } from 'react'
+import { Navigate, useNavigate } from 'react-router-dom'
+import { useAuth } from '../store/auth.js'
 
 export function LoginPage() {
-  const [email, setEmail] = useState('user@ithub.local');
-  const [password, setPassword] = useState('user123');
-  const [error, setError] = useState('');
-  const login = useAuth((s) => s.login);
-  const token = useAuth((s) => s.token);
-  const navigate = useNavigate();
+  const [email, setEmail] = useState('user@ithub.local')
+  const [password, setPassword] = useState('user123')
+  const [error, setError] = useState('')
+  const login = useAuth((s) => s.login)
+  const token = useAuth((s) => s.token)
+  const navigate = useNavigate()
 
-  if (token) return <Navigate to="/" replace />;
+  if (token) return <Navigate to="/" replace />
 
   async function onSubmit(e) {
-    e.preventDefault();
-    setError('');
+    e.preventDefault()
+    setError('')
     try {
-      await login(email, password);
-      navigate('/');
+      await login(email, password)
+      navigate('/')
     } catch (err) {
-      setError(err.message || 'Ошибка входа');
+      setError(err.message || 'Ошибка входа')
     }
   }
 
@@ -42,5 +42,5 @@ export function LoginPage() {
         Демо-учётки: admin@ithub.local / admin123 | user@ithub.local / user123
       </p>
     </main>
-  );
+  )
 }

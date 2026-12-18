@@ -1,13 +1,13 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
-import { RequireAuth } from './components/RequireAuth.jsx';
-import { RequireRole } from './components/RequireRole.jsx';
-import { Layout } from './components/Layout.jsx';
-import { LoginPage } from './pages/LoginPage.jsx';
-import { RoomsPage } from './pages/RoomsPage.jsx';
-import { RoomSlotsPage } from './pages/RoomSlotsPage.jsx';
-import { MyBookingsPage } from './pages/MyBookingsPage.jsx';
-import { AdminRoomsPage } from './pages/AdminRoomsPage.jsx';
-import { AdminBookingsPage } from './pages/AdminBookingsPage.jsx';
+import { Routes, Route, Navigate } from 'react-router-dom'
+import { RequireAuth } from './components/RequireAuth.jsx'
+import { RequireRole } from './components/RequireRole.jsx'
+import { Layout } from './components/Layout.jsx'
+import { LoginPage } from './pages/LoginPage.jsx'
+import { RoomsPage } from './pages/RoomsPage.jsx'
+import { RoomSlotsPage } from './pages/RoomSlotsPage.jsx'
+import { MyBookingsPage } from './pages/MyBookingsPage.jsx'
+import { AdminRoomsPage } from './pages/AdminRoomsPage.jsx'
+import { AdminBookingsPage } from './pages/AdminBookingsPage.jsx'
 
 export default function App() {
   return (
@@ -26,5 +26,5 @@ export default function App() {
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
-  );
+  )
 }

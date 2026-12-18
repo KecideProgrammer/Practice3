@@ -1,26 +1,26 @@
-import { useCallback, useEffect, useState } from 'react';
-import { api } from '../api/client.js';
-import { useAuth } from '../store/auth.js';
+import { useCallback, useEffect, useState } from 'react'
+import { api } from '../api/client.js'
+import { useAuth } from '../store/auth.js'
 
-const EMPTY = { name: '', capacity: 6, floor: 1, description: '' };
+const EMPTY = { name: '', capacity: 6, floor: 1, description: '' }
 
 export function AdminRoomsPage() {
-  const token = useAuth((s) => s.token);
-  const [rooms, setRooms] = useState([]);
-  const [form, setForm] = useState(EMPTY);
-  const [error, setError] = useState('');
-  const [message, setMessage] = useState('');
+  const token = useAuth((s) => s.token)
+  const [rooms, setRooms] = useState([])
+  const [form, setForm] = useState(EMPTY)
+  const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
 
   const load = useCallback(() => {
-    api('/api/rooms', { token }).then(setRooms).catch((e) => setError(e.message));
-  }, [token]);
+    api('/api/rooms', { token }).then(setRooms).catch((e) => setError(e.message))
+  }, [token])
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { load() }, [load])
 
   async function createRoom(e) {
-    e.preventDefault();
-    setError('');
-    setMessage('');
+    e.preventDefault()
+    setError('')
+    setMessage('')
     try {
       await api('/api/rooms', {
         method: 'POST',
@@ -30,36 +30,36 @@ export function AdminRoomsPage() {
           capacity: Number(form.capacity),
           floor: Number(form.floor),
         },
-      });
-      setForm(EMPTY);
-      load();
+      })
+      setForm(EMPTY)
+      load()
     } catch (err) {
-      setError(err.message);
+      setError(err.message)
     }
   }
 
   async function removeRoom(id) {
-    setError('');
+    setError('')
     try {
-      await api(`/api/rooms/${id}`, { method: 'DELETE', token });
-      load();
+      await api(`/api/rooms/${id}`, { method: 'DELETE', token })
+      load()
     } catch (e) {
-      setError(e.message);
+      setError(e.message)
     }
   }
 
   async function uploadPhoto(roomId, file) {
-    if (!file) return;
-    setError('');
-    setMessage('');
+    if (!file) return
+    setError('')
+    setMessage('')
     try {
-      const form = new FormData();
-      form.append('photo', file);
-      const data = await api(`/api/rooms/${roomId}/photo`, { method: 'POST', token, form });
-      setMessage(`Фото загружено: ${data.photoUrl}`);
-      load();
+      const form = new FormData()
+      form.append('photo', file)
+      const data = await api(`/api/rooms/${roomId}/photo`, { method: 'POST', token, form })
+      setMessage(`Фото загружено: ${data.photoUrl}`)
+      load()
     } catch (e) {
-      setError(e.message);
+      setError(e.message)
     }
   }
 
@@ -99,5 +99,5 @@ export function AdminRoomsPage() {
         </tbody>
       </table>
     </section>
-  );
+  )
 }

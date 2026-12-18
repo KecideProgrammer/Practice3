@@ -1,6 +1,6 @@
-import 'dotenv/config';
-import path from 'node:path';
-import fs from 'node:fs';
+import 'dotenv/config'
+import path from 'node:path'
+import fs from 'node:fs'
 
 export const config = {
   port: Number(process.env.PORT || 3000),
@@ -9,6 +9,6 @@ export const config = {
   jwtExpires: process.env.JWT_EXPIRES || '7d',
   uploadDir: path.resolve(process.cwd(), process.env.UPLOAD_DIR || 'uploads'),
   maxPhotoMb: Number(process.env.MAX_PHOTO_MB || 2),
-};
+}
 
-fs.mkdirSync(config.uploadDir, { recursive: true });
+fs.mkdirSync(config.uploadDir, { recursive: true })

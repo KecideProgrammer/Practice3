@@ -29,4 +29,4 @@ const upload = multer({
 
 export const uploadRoomPhoto = (req, res, next) => {
   return upload.single('photo')(req, res, next)
-};
+}

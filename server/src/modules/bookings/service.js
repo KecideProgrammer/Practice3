@@ -1,7 +1,7 @@
-import { AppError } from '../../shared/errors.js';
-import { fail, asInt, asText } from '../../shared/validate.js';
-import * as repo from './repo.js';
-import * as roomsRepo from '../rooms/repo.js';
+import { AppError } from '../../shared/errors.js'
+import { fail, asInt, asText } from '../../shared/validate.js'
+import * as repo from './repo.js'
+import * as roomsRepo from '../rooms/repo.js'
 
 function dateToString(d) {
   const year = d.getFullYear()

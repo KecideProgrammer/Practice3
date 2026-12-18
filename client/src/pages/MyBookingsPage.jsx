@@ -1,25 +1,25 @@
-import { useCallback, useEffect, useState } from 'react';
-import { api } from '../api/client.js';
-import { useAuth } from '../store/auth.js';
+import { useCallback, useEffect, useState } from 'react'
+import { api } from '../api/client.js'
+import { useAuth } from '../store/auth.js'
 
 export function MyBookingsPage() {
-  const token = useAuth((s) => s.token);
-  const [bookings, setBookings] = useState([]);
-  const [error, setError] = useState('');
+  const token = useAuth((s) => s.token)
+  const [bookings, setBookings] = useState([])
+  const [error, setError] = useState('')
 
   const load = useCallback(() => {
-    api('/api/bookings/my', { token }).then(setBookings).catch((e) => setError(e.message));
-  }, [token]);
+    api('/api/bookings/my', { token }).then(setBookings).catch((e) => setError(e.message))
+  }, [token])
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { load() }, [load])
 
   async function cancel(id) {
-    setError('');
+    setError('')
     try {
-      await api(`/api/bookings/${id}/cancel`, { method: 'POST', token });
-      load();
+      await api(`/api/bookings/${id}/cancel`, { method: 'POST', token })
+      load()
     } catch (e) {
-      setError(e.message);
+      setError(e.message)
     }
   }
 
@@ -45,5 +45,5 @@ export function MyBookingsPage() {
         </tbody>
       </table>
     </section>
-  );
+  )
 }
