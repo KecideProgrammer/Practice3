@@ -173,8 +173,7 @@ button:disabled {
 }
 
 .content--home {
-  max-width: none;
-  padding: 0;
+  display: contents;
 }
 
 .content > section {
@@ -193,6 +192,8 @@ button:disabled {
 }
 
 .rooms-hero {
+  grid-column: 1 / -1;
+  grid-row: 1;
   padding: 80px 32px;
   background: var(--black);
   color: var(--white);
@@ -246,6 +247,7 @@ button:disabled {
 }
 
 .rooms-section {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 36px 32px 48px;
