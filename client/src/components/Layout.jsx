@@ -20,8 +20,12 @@ export function Layout() {
           <Link to="/">Комнаты</Link>
           <Link to="/my">Мои брони</Link>
           {/* TODO(нед 2, день 5): скрыть админ-пункты для роли user */}
+          {user?.role === 'admin' && (
+            <>
           <Link to="/admin/rooms">Админ: комнаты</Link>
           <Link to="/admin/bookings">Админ: брони</Link>
+            </>
+          )}
         </nav>
         <main className="content">
           <Outlet />

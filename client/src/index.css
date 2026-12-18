@@ -2,3 +2,420 @@
    Вся дизайн-концепция, CSS и состояния оформления - работа недели 2
    (ПМ.08, ПК 8.1/8.3, дни 3-4). Семантические className в разметке -
    крючки для твоих стилей. */
+
+/* ─── Базовая тема ─────────────────────────────────────────────── */
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --border: #e5e7eb;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Inter", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: 1.6rem;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+input {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ─── Каркас: шапка, меню, контент ─────────────────────────────── */
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  background: #111827;
+  color: #ffffff;
+}
+
+.header__title {
+  margin-right: auto;
+  font-weight: 700;
+}
+
+.header__user {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.header__logout {
+  background: transparent;
+  border: 1px solid #475569;
+  color: #ffffff;
+}
+
+.header__logout:hover:not(:disabled) {
+  background: #334155;
+}
+
+.layout__body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 12px;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+}
+
+.sidebar a {
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.sidebar a:hover {
+  background: #eef2ff;
+  text-decoration: none;
+}
+
+.content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.content > section {
+  animation: fade-in 0.25s ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ─── Страница входа ──────────────────────────────────────────── */
+.login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  background: linear-gradient(160deg, #e0e7ff, #f8fafc);
+}
+
+.login__title {
+  margin: 0;
+  font-size: 2.4rem;
+  color: var(--primary);
+}
+
+.login__form {
+  width: min(380px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.login__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.login__form button {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.login__error {
+  margin: 0;
+  color: var(--danger);
+}
+
+.login__hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* ─── Фильтры и карточки комнат ───────────────────────────────── */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filters input {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.filters button {
+  background: #e5e7eb;
+  color: var(--text);
+}
+
+.filters button:hover:not(:disabled) {
+  background: #d1d5db;
+}
+
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rooms__item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rooms__item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.rooms__item > a {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.rooms__photo {
+  width: 100%;
+  height: 150px;
+  margin-top: 6px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #f1f5f9;
+}
+
+.rooms__description {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.hint {
+  color: var(--muted);
+}
+
+/* ─── Таблицы: слоты, мои брони, админка ──────────────────────── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  background: #f8fafc;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+.slots button {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+}
+
+.slots__row {
+  transition: background 0.25s ease;
+}
+
+.slots__row--busy {
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+
+.slots__row--free {
+  background: var(--card);
+}
+
+.slots__row--mine {
+  background: #ecfdf5;
+  color: #065f46;
+  box-shadow: inset 3px 0 0 var(--success);
+}
+
+/* ─── Форма админки и сообщения ───────────────────────────────── */
+.room-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.room-form input {
+  flex: 1 1 150px;
+}
+
+[role="alert"] {
+  padding: 10px 14px;
+  margin: 0 0 16px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #991b1b;
+}
+
+[role="status"] {
+  padding: 10px 14px;
+  margin: 0 0 16px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  color: #166534;
+}
+
+/* ─── Узкие экраны ────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .layout__body {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 10px;
+  }
+
+  .content {
+    padding: 18px;
+  }
+
+  .header {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+
+  .header__title {
+    width: 100%;
+    font-size: 0.95rem;
+  }
+}

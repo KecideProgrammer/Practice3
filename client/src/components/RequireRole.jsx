@@ -1,4 +1,5 @@
-import { Outlet } from 'react-router-dom';
+import { Navigate, Outlet } from 'react-router-dom'
+import { useAuth } from '../store/auth.js'
 
 // ═══════════════════════════════════════════════════════════════════
 // TODO(нед 2, день 5): ЗАКРОЙ ДЫРУ (клиентский аналог серверного requireRole)
@@ -9,6 +10,8 @@ import { Outlet } from 'react-router-dom';
 //   2. if (user?.role !== role) return <Navigate to="/" replace />;
 //   3. иначе <Outlet />.
 // ═══════════════════════════════════════════════════════════════════
-export function RequireRole(/* role */) {
-  return <Outlet />;
+export function RequireRole({ role }) {
+  const user = useAuth((s) => s.user)
+  if (user?.role !== role) return <Navigate to="/" replace />
+  return <Outlet />
 }

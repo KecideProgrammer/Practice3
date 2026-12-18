@@ -16,12 +16,16 @@ export function RoomSlotsPage() {
   const [slots, setSlots] = useState([]);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true)
+  const [bookingSlot, setBookingSlot] = useState(null)
 
   const load = useCallback(() => {
-    setError('');
+    setError('')
+    setLoading(true)
     api(`/api/rooms/${id}/slots?date=${date}`, { token })
       .then(setSlots)
-      .catch((e) => setError(e.message));
+      .catch((e) => setError(e.message))
+      .finally(() => setLoading(false))
   }, [id, date, token]);
 
   useEffect(() => { load(); }, [load]);
@@ -29,6 +33,7 @@ export function RoomSlotsPage() {
   async function book(slot) {
     setMessage('');
     setError('');
+    setBookingSlot(slot)
     try {
       await api('/api/bookings', {
         method: 'POST',
@@ -39,6 +44,8 @@ export function RoomSlotsPage() {
       load();
     } catch (e) {
       setError(e.message);
+    } finally {
+      setBookingSlot(null)
     }
   }
 
@@ -56,12 +63,22 @@ export function RoomSlotsPage() {
           <tr><th>Слот</th><th>Время</th><th>Статус</th><th></th></tr>
         </thead>
         <tbody>
+          {loading && (
+            <tr>
+              <td colSpan="4" className="hint">Загрузка...</td>
+            </tr>
+          )}
+          {!loading && slots.length === 0 && (
+            <tr>
+              <td colSpan="4" className="hint">Нет данных</td>
+            </tr>
+          )}
           {slots.map((s) => (
-            <tr key={s.slot} className={s.status === 'busy' ? 'slots__row--busy' : 'slots__row--free'}>
+            <tr key={s.slot} className={`slots__row ${s.status === 'busy' ? 'slots__row--busy' : 'slots__row--free'}${s.isMine ? ' slots__row--mine' : ''}`}>
               <td>{s.slot}</td>
               <td>{s.label}</td>
               <td>{s.status === 'busy' ? (s.isMine ? 'занят (моя)' : 'занят') : 'свободен'}</td>
-              <td>{s.status === 'free' && <button onClick={() => book(s.slot)}>Забронировать</button>}</td>
+              <td>{s.status === 'free' && <button disabled={bookingSlot === s.slot} onClick={() => book(s.slot)}>{bookingSlot === s.slot ? 'Бронируем...' : 'Забронировать'}</button>}</td>
             </tr>
           ))}
         </tbody>
