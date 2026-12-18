@@ -21,10 +21,11 @@ for (const u of users) {
   )
 }
 
-const rooms = Array.from({ length: 60 }, (_, i) => {
-  const floor = Math.floor(i / 15) + 1
-  const name = String(floor * 100 + (i % 15) + 1)
-  return [name, 24, floor, 'Учебная аудитория']
+const rooms = Array.from({ length: 15 }, (_, i) => {
+  const name = String(401 + i)
+  if (i < 8) return [name, 24, 4, 'Компьютеры, проектор, доска']
+  if (i === 8) return [name, 10, 4, 'Диваны, зона отдыха']
+  return [name, 24, 4, 'Парты, доска, проектор']
 })
 for (const [name, capacity, floor, description] of rooms) {
   await query(
@@ -41,8 +42,8 @@ if (count === 0) {
   const roomByName = Object.fromEntries(roomRows.map((r) => [r.name, r.id]))
   const demo = [
     [roomByName['401'], datePlus(0), 10, 'Демо: проектная встреча'],
-    [roomByName['402'], datePlus(0), 12, 'Демо: консультация'],
-    [roomByName['403'], datePlus(1), 14, 'Демо: собеседование'],
+    [roomByName['409'], datePlus(0), 12, 'Демо: отдых'],
+    [roomByName['410'], datePlus(1), 14, 'Демо: собеседование'],
   ]
   for (const [roomId, date, slot, purpose] of demo) {
     await query(
@@ -52,5 +53,5 @@ if (count === 0) {
   }
 }
 
-console.log('Seed готов: admin@ithub.local/admin123, user@ithub.local/user123, 60 аудиторий 101-415')
+console.log('Seed готов: admin@ithub.local/admin123, user@ithub.local/user123, 15 аудиторий 401-415')
 await pool.end()

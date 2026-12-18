@@ -1,10 +1,11 @@
-import { Link, Outlet, useNavigate } from 'react-router-dom'
+import { Link, Outlet, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../store/auth.js'
 
 export function Layout() {
   const user = useAuth((s) => s.user)
   const logout = useAuth((s) => s.logout)
   const navigate = useNavigate()
+  const location = useLocation()
 
   return (
     <div className="layout">
@@ -32,7 +33,7 @@ export function Layout() {
             </>
           )}
         </nav>
-        <main className="content">
+        <main className={location.pathname === '/' ? 'content content--home' : 'content'}>
           <Outlet />
         </main>
       </div>

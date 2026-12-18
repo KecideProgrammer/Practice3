@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api/client.js'
 import { useAuth } from '../store/auth.js'
 
-const EMPTY = { name: '', capacity: 6, floor: 1, description: '' }
+const EMPTY = { name: '', capacity: 24, floor: 4, description: '' }
 
 export function AdminRoomsPage() {
   const token = useAuth((s) => s.token)
@@ -28,7 +28,6 @@ export function AdminRoomsPage() {
         body: {
           ...form,
           capacity: Number(form.capacity),
-          floor: Number(form.floor),
         },
       })
       setForm(EMPTY)
@@ -73,22 +72,19 @@ export function AdminRoomsPage() {
           onChange={(e) => setForm({ ...form, name: e.target.value })} required />
         <input placeholder="Вместимость" type="number" min="1" value={form.capacity}
           onChange={(e) => setForm({ ...form, capacity: e.target.value })} required />
-        <input placeholder="Этаж" type="number" min="0" value={form.floor}
-          onChange={(e) => setForm({ ...form, floor: e.target.value })} required />
         <input placeholder="Описание" value={form.description}
           onChange={(e) => setForm({ ...form, description: e.target.value })} />
         <button type="submit">Создать</button>
       </form>
       <table className="admin-rooms">
         <thead>
-          <tr><th>Название</th><th>Мест</th><th>Этаж</th><th>Фото</th><th></th></tr>
+          <tr><th>Название</th><th>Мест</th><th>Фото</th><th></th></tr>
         </thead>
         <tbody>
           {rooms.map((room) => (
             <tr key={room.id}>
               <td>{room.name}</td>
               <td>{room.capacity}</td>
-              <td>{room.floor}</td>
               <td>
                 <input type="file" accept="image/jpeg,image/png,image/webp"
                   onChange={(e) => uploadPhoto(room.id, e.target.files[0])} />

@@ -13,6 +13,7 @@ export function RoomSlotsPage() {
   const { id } = useParams()
   const token = useAuth((s) => s.token)
   const [date, setDate] = useState(todayStr())
+  const [room, setRoom] = useState(null)
   const [slots, setSlots] = useState([])
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
@@ -30,6 +31,16 @@ export function RoomSlotsPage() {
 
   useEffect(() => { load() }, [load])
 
+  useEffect(() => {
+    api(`/api/rooms/${id}`, { token }).then(setRoom).catch(() => {})
+  }, [id, token])
+
+  useEffect(() => {
+    if (!message) return
+    const timer = setTimeout(() => setMessage(''), 5000)
+    return () => clearTimeout(timer)
+  }, [message])
+
   async function book(slot) {
     setMessage('')
     setError('')
@@ -40,7 +51,8 @@ export function RoomSlotsPage() {
         token,
         body: { roomId: Number(id), date, slot },
       })
-      setMessage(`Слот ${slot} забронирован`)
+      const info = slots.find((item) => item.slot === slot)
+      setMessage(`Вы забронировали аудиторию ${room ? room.name : id} на ${info ? info.label : slot}`)
       load()
     } catch (e) {
       setError(e.message)
@@ -51,13 +63,13 @@ export function RoomSlotsPage() {
 
   return (
     <section>
-      <h1>Слоты комнаты</h1>
+      <h1>{room ? `Аудитория ${room.name}` : 'Слоты комнаты'}</h1>
       <label>
         Дата
         <input type="date" value={date} min={todayStr()} onChange={(e) => setDate(e.target.value)} />
       </label>
       {error && <p role="alert">{error}</p>}
-      {message && <p role="status">{message}</p>}
+      {message && <div className="toast" role="status">{message}</div>}
       <table className="slots">
         <thead>
           <tr><th>Слот</th><th>Время</th><th>Статус</th><th></th></tr>
