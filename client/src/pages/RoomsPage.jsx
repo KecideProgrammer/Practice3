@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { api } from '../api/client.js'
 import { useAuth } from '../store/auth.js'
 
@@ -18,6 +18,7 @@ function roomType(room) {
 
 export function RoomsPage() {
   const token = useAuth((s) => s.token)
+  const location = useLocation()
   const [rooms, setRooms] = useState([])
   const [error, setError] = useState('')
   const [q, setQ] = useState('')
@@ -38,6 +39,12 @@ export function RoomsPage() {
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false))
   }, [token, q, capacity])
+
+  useEffect(() => {
+    if (location.hash !== '#rooms' || loading) return
+    const rooms = document.getElementById('rooms')
+    if (rooms) rooms.scrollIntoView({ behavior: 'instant' })
+  }, [location.hash, loading])
 
   function resetFilters() {
     setQ('')

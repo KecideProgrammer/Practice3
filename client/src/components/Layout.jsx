@@ -13,6 +13,17 @@ export function Layout() {
     setMenuOpen(false)
   }
 
+  function goToRooms(event) {
+    event.preventDefault()
+    closeMenu()
+    if (location.pathname === '/') {
+      const rooms = document.getElementById('rooms')
+      if (rooms) rooms.scrollIntoView({ behavior: 'smooth' })
+    } else {
+      navigate('/#rooms')
+    }
+  }
+
   return (
     <div className="layout">
       <header className="header">
@@ -38,7 +49,7 @@ export function Layout() {
         </button>
         {menuOpen && (
           <nav className="header__menu">
-            <Link to="/" onClick={closeMenu}>Комнаты</Link>
+            <Link to="/#rooms" onClick={goToRooms}>Комнаты</Link>
             <Link to="/my" onClick={closeMenu}>Мои брони</Link>
             {user?.role === 'admin' && (
               <>
