@@ -1,5 +1,9 @@
 import bcrypt from 'bcryptjs'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { pool, query } from '../src/shared/db.js'
+import { config } from '../src/shared/config.js'
 
 const datePlus = (days) => {
   const d = new Date()
@@ -21,17 +25,32 @@ for (const u of users) {
   )
 }
 
+const seedDir = path.dirname(fileURLToPath(import.meta.url))
+
+const photos = {
+  pc: { file: 'pc.jpg', url: '/uploads/pc.jpg' },
+  chill: { file: 'chill.jpg', url: '/uploads/chill.jpg' },
+  desks: { file: 'desks.jpg', url: '/uploads/desks.jpg' },
+}
+
+for (const photo of Object.values(photos)) {
+  fs.copyFileSync(
+    path.join(seedDir, 'photos', photo.file),
+    path.join(config.uploadDir, photo.file)
+  )
+}
+
 const rooms = Array.from({ length: 15 }, (_, i) => {
   const name = String(401 + i)
-  if (i < 8) return [name, 24, 4, 'Компьютеры, проектор, доска']
-  if (i === 8) return [name, 10, 4, 'Диваны, зона отдыха']
-  return [name, 24, 4, 'Парты, доска, проектор']
+  if (i < 8) return [name, 24, 4, 'Компьютеры, проектор, доска', photos.pc.url]
+  if (i === 8) return [name, 10, 4, 'Диваны, зона отдыха', photos.chill.url]
+  return [name, 24, 4, 'Парты, доска, проектор', photos.desks.url]
 })
-for (const [name, capacity, floor, description] of rooms) {
+for (const [name, capacity, floor, description, photoUrl] of rooms) {
   await query(
-    `INSERT INTO rooms (name, capacity, floor, description) VALUES ($1, $2, $3, $4)
-     ON CONFLICT (name) DO NOTHING`,
-    [name, capacity, floor, description]
+    `INSERT INTO rooms (name, capacity, floor, description, photo_path) VALUES ($1, $2, $3, $4, $5)
+     ON CONFLICT (name) DO UPDATE SET photo_path = COALESCE(rooms.photo_path, EXCLUDED.photo_path)`,
+    [name, capacity, floor, description, photoUrl]
   )
 }
 
