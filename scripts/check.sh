@@ -16,6 +16,15 @@ for i in 1 2 3 4; do
 done
 
 echo ""
+echo "══════════ ОЧИСТКА ТЕСТОВЫХ ДАННЫХ ══════════"
+if docker compose exec -T server npm run clean:test; then
+  echo "Тестовые данные удалены"
+else
+  echo "Не удалось очистить тестовые данные"
+  failed=1
+fi
+
+echo ""
 echo "══════════ ИТОГ ══════════"
 for line in "${results[@]}"; do echo "$line"; done
 if [ "$failed" -eq 0 ]; then

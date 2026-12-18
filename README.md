@@ -30,7 +30,10 @@ docker compose exec server npm run migrate
 docker compose exec server npm run seed
 docker compose exec server npm run test:stage1
 bash scripts/check.sh
+docker compose exec server npm run clean:test
 ```
+
+`check.sh` после тестов сам удаляет тестовые комнаты, пользователей и брони. Команду `clean:test` можно запускать и отдельно после ручного запуска тестов.
 
 Клиент:
 

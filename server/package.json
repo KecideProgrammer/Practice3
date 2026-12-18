@@ -11,7 +11,8 @@
     "test:stage1": "node --test tests/stage1.test.js",
     "test:stage2": "node --test tests/stage2.test.js",
     "test:stage3": "node --test tests/stage3.test.js",
-    "test:stage4": "node --test tests/stage4.test.js"
+    "test:stage4": "node --test tests/stage4.test.js",
+    "clean:test": "node scripts/clean-test-data.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
