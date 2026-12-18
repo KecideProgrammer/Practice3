@@ -38,12 +38,12 @@ test('me с токеном -> 200, без токена -> 401', async () => {
   assert.equal((await api('GET', '/api/auth/me')).status, 401);
 });
 
-test('rooms: список содержит сид-комнату 2-411', async () => {
+test('rooms: список содержит сид-комнату 401', async () => {
   const token = await loginAs(ADMIN.email, ADMIN.password);
   const r = await api('GET', '/api/rooms', { token });
   assert.equal(r.status, 200);
   assert.ok(Array.isArray(r.data));
-  assert.ok(r.data.some((room) => room.name === '2-411'));
+  assert.ok(r.data.some((room) => room.name === '401'));
 });
 
 test('rooms: CRUD админа create->patch->delete->404', async () => {

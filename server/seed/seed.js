@@ -21,16 +21,10 @@ for (const u of users) {
   )
 }
 
-const rooms = [
-  ['2-411', 12, 2, 'Лаборатория программирования'],
-  ['2-412', 8, 2, 'Лаборатория сетей'],
-  ['3-105', 20, 3, 'Лекционная аудитория'],
-  ['3-210', 10, 3, 'Компьютерный класс'],
-  ['Переговорная "Байкал"', 6, 2, 'Переговорная с экраном'],
-  ['Переговорная "Обь"', 4, 2, 'Малая переговорная'],
-  ['Коворкинг-зона', 16, 1, 'Открытая зона с рабочими местами'],
-  ['Медиа-студия', 5, 1, 'Студия записи и подкастов'],
-]
+const rooms = Array.from({ length: 15 }, (_, i) => {
+  const name = String(401 + i)
+  return [name, 24, 4, 'Учебная аудитория']
+})
 for (const [name, capacity, floor, description] of rooms) {
   await query(
     `INSERT INTO rooms (name, capacity, floor, description) VALUES ($1, $2, $3, $4)
@@ -45,9 +39,9 @@ if (count === 0) {
   const { rows: roomRows } = await query(`SELECT id, name FROM rooms`)
   const roomByName = Object.fromEntries(roomRows.map((r) => [r.name, r.id]))
   const demo = [
-    [roomByName['2-411'], datePlus(0), 10, 'Демо: проектная встреча'],
-    [roomByName['2-412'], datePlus(0), 12, 'Демо: консультация'],
-    [roomByName['Переговорная "Байкал"'], datePlus(1), 14, 'Демо: собеседование'],
+    [roomByName['401'], datePlus(0), 10, 'Демо: проектная встреча'],
+    [roomByName['402'], datePlus(0), 12, 'Демо: консультация'],
+    [roomByName['403'], datePlus(1), 14, 'Демо: собеседование'],
   ]
   for (const [roomId, date, slot, purpose] of demo) {
     await query(
@@ -57,5 +51,5 @@ if (count === 0) {
   }
 }
 
-console.log('Seed готов: admin@ithub.local/admin123, user@ithub.local/user123, 8 комнат')
+console.log('Seed готов: admin@ithub.local/admin123, user@ithub.local/user123, 15 аудиторий 401-415')
 await pool.end()
